@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Una galaxia romántica e interactiva para celebrar 2 meses juntos.">
+  <title>Felices 2 meses, mi amor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen" aria-live="polite">
+    <div class="loading-stars" aria-hidden="true"></div>
+    <div class="loading-content">
+      <div class="loading-heart" aria-hidden="true">&#10084;</div>
+      <p class="loading-text">Preparando nuestra galaxia...</p>
+      <div class="loading-bar" aria-hidden="true">
+        <span class="loading-progress"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+  <div class="cursor-trail" id="cursorTrail" aria-hidden="true"></div>
+
+  <main>
+    <section class="hero reveal is-visible" id="inicio">
+      <div class="hero__nebula hero__nebula--one" aria-hidden="true"></div>
+      <div class="hero__nebula hero__nebula--two" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="eyebrow">Nuestra galaxia de amor, eres mi universo entero</p>
+        <h1>Felices 2 meses, mi amor</h1>
+        <p class="hero__lead">Te hice una galaxia con recuerdos, lucecitas y pedacitos de todo lo bonito que me haces sentir MI NIÑA .</p>
+        <p class="hero__detail">Desde el 3 de mayo hiciste que todo mi universo brillara, gracias por ser mi luz y mi guia.</p>
+        <button class="primary-button" id="enterGalaxy" type="button">Entrar a nuestra galaxia</button>
+      </div>
+    </section>
+
+    <section class="galaxy-section reveal" id="galaxia">
+      <div class="section-heading section-heading--galaxy">
+        <p class="eyebrow">Exploración romántica</p>
+        <h2>Ella es mi universo entero</h2>
+        <p class="section-heading__lead">Cada recuerdo contigo gira bonito dentro de esta pequeña galaxia.</p>
+        <p class="section-heading__detail">Toca o haz clic en cada planeta para abrir su carta.</p>
+      </div>
+
+      <div class="scene-shell">
+        <div class="scene-shell__canvas" id="sceneCanvas" aria-label="Galaxia interactiva con recuerdos"></div>
+        <div class="scene-shell__vignette" aria-hidden="true"></div>
+
+        <div class="scene-overlay" aria-hidden="true">
+          <div class="planet-tooltip glass-card" id="planetTooltip">
+            <h3 id="tooltipTitle">Amor de mi vida</h3>
+            <p id="tooltipPhrase">El centro de todo mi universo.</p>
+          </div>
+        </div>
+      </div>
+
+      <aside class="counter-panel glass-card">
+        <p class="eyebrow">Nuestro tiempo juntos</p>
+        <div class="counter-grid" aria-live="polite">
+          <article class="counter-box">
+            <span class="counter-box__value" id="days">00</span>
+            <span class="counter-box__label">Días</span>
+          </article>
+          <article class="counter-box">
+            <span class="counter-box__value" id="hours">00</span>
+            <span class="counter-box__label">Horas</span>
+          </article>
+          <article class="counter-box">
+            <span class="counter-box__value" id="minutes">00</span>
+            <span class="counter-box__label">Minutos</span>
+          </article>
+          <article class="counter-box">
+            <span class="counter-box__value" id="seconds">00</span>
+            <span class="counter-box__label">Segundos</span>
+          </article>
+        </div>
+        <p class="counter-note">Cada segundo contigo también cuenta.</p>
+        <p class="counter-note counter-note--soft">Y apenas estamos empezando nuestra historia.</p>
+      </aside>
+    </section>
+
+    <section class="letter-section reveal" id="carta">
+      <div class="letter-card glass-card">
+        <div class="letter-card__sparkles" aria-hidden="true"></div>
+        <p class="eyebrow">Carta final</p>
+        <h2>Para mi niña bonita</h2>
+        <div class="letter-card__text">
+          <p>Hoy cumplimos dos meses, y aunque tal vez para el mundo sea poco tiempo, para mí ya significa muchísimo. Gracias por aparecer, por hacerme sonreír, por tus ojitos, por tu forma de ser y por cada momento que se queda guardado en mi corazón.</p>
+          <p>Esta página es solo un pedacito de todo lo que me haces sentir. No alcanza para explicar todo lo que eres para mí, pero sí para recordarte que te quiero muchísimo y que me hace muy feliz poder llamarte mi novia.</p>
+          <p>Gracias por estos dos meses, mi amor. Ojalá esta pequeña galaxia te recuerde que, desde que llegaste, mi universo se ve más bonito.</p>
+        </div>
+        <div class="letter-card__actions">
+          <button class="primary-button" id="saveMoment" type="button">Guardar este momento</button>
+          <button class="secondary-button" id="backToTop" type="button">Volver al inicio</button>
+        </div>
+        <p class="save-message" id="saveMessage" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="memory-modal" id="memoryModal" aria-hidden="true">
+    <div class="memory-modal__backdrop" data-close-modal="true"></div>
+    <div class="memory-modal__dialog glass-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="memory-modal__close" id="closeModal" type="button" aria-label="Cerrar recuerdo">&times;</button>
+      <div class="memory-modal__image">
+        <img id="modalImage" src="familia.jpeg" alt="Recuerdo ampliado">
+      </div>
+      <div class="memory-modal__content">
+        <p class="eyebrow">Carta de amor</p>
+        <h3 id="modalTitle">Amor de mi vida</h3>
+        <p class="memory-modal__phrase" id="modalPhrase"></p>
+        <p class="memory-modal__letter" id="modalLetter"></p>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
